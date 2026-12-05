@@ -14,6 +14,7 @@ void UIbrilAniminstanceCeplusplus::NativeInitializeAnimation()
 	if (ibrilCharacter)
 	{
 		ibrilCharMovement = ibrilCharacter->GetCharacterMovement();
+		
 	}
 }
 

@@ -13,6 +13,7 @@ class USpringArmComponent;
 class UCameraComponent;
 
 class UGroomComponent;
+class AMbahneItem;
 
 UCLASS()
 class UNREALPLAYGROUND_API AIbrilChar : public ACharacter
@@ -38,9 +39,13 @@ protected:
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputAction* JumpAction;
 
+	UPROPERTY(EditAnywhere, Category = Input)
+	UInputAction* equipAction;
+
 	void Move(const FInputActionValue& value);
 	void Look(const FInputActionValue& value);
 	void Jump();
+	void EKeyPressed();
 
 private:
 	UPROPERTY(VisibleAnywhere)
@@ -53,5 +58,10 @@ private:
 	UPROPERTY(VisibleAnywhere, Category="Hair")
 	UGroomComponent* eyebrows;
 
+	UPROPERTY(VisibleInstanceOnly)
+	AMbahneItem* overlappingItem;
 
+public:
+	void SetOverlappingItem(AMbahneItem* item) { overlappingItem = item; }
+	
 };

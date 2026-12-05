@@ -6,6 +6,8 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
 #include "GroomComponent.h"
+#include "Itemz/MbahneItem.h"
+#include "Itemz/Weapons/MyBasicWeapon.h"
 
 AIbrilChar::AIbrilChar()
 {
@@ -78,6 +80,14 @@ void AIbrilChar::Jump()
 	ACharacter::Jump();
 }
 
+void AIbrilChar::EKeyPressed()
+{
+	AMyBasicWeapon* overlappingWeapon = Cast<AMyBasicWeapon>(overlappingItem);
+	if (overlappingWeapon) {
+		overlappingWeapon->Equip(GetMesh(), FName("SoketTgKanan"));
+	}
+}
+
 void AIbrilChar::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
@@ -93,6 +103,7 @@ void AIbrilChar::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent
 		enhancedInputComponent->BindAction(ibrilMovement, ETriggerEvent::Triggered, this, &AIbrilChar::Move);
 		enhancedInputComponent->BindAction(ibrilLook, ETriggerEvent::Triggered, this, &AIbrilChar::Look);
 		enhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Triggered, this, &AIbrilChar::Jump);
+		enhancedInputComponent->BindAction(equipAction, ETriggerEvent::Triggered, this, &AIbrilChar::EKeyPressed);
 	}
 }
 
