@@ -85,6 +85,7 @@ void AIbrilChar::EKeyPressed()
 	AMyBasicWeapon* overlappingWeapon = Cast<AMyBasicWeapon>(overlappingItem);
 	if (overlappingWeapon) {
 		overlappingWeapon->Equip(GetMesh(), FName("SoketTgKanan"));
+		characterState = ECharacterState::EquippedOneHandedWeapon;
 	}
 }
 

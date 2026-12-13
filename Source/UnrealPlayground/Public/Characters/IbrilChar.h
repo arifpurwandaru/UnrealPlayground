@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "InputActionValue.h"
+#include "CharacterType.h"
 #include "IbrilChar.generated.h"
 
 class UInputMappingContext;
@@ -61,7 +62,10 @@ private:
 	UPROPERTY(VisibleInstanceOnly)
 	AMbahneItem* overlappingItem;
 
+	ECharacterState characterState = ECharacterState::ECS_Unequipped;
+
 public:
 	void SetOverlappingItem(AMbahneItem* item) { overlappingItem = item; }
+	ECharacterState GetCharacterState() const { return characterState; }
 	
 };

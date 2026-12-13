@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Animation/AnimInstance.h"
+#include "CharacterType.h"
 #include "IbrilAniminstanceCeplusplus.generated.h"
 
 /**
@@ -32,4 +33,7 @@ public:
 
 	UPROPERTY(BlueprintReadOnly, Category = Movement)
 	bool isFalling;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Movement | Character State")
+	ECharacterState characterState;
 };

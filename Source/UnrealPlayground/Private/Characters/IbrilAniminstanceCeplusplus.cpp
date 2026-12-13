@@ -25,6 +25,6 @@ void UIbrilAniminstanceCeplusplus::NativeUpdateAnimation(float DeltaSeconds)
 	{
 		GroundSpeed = UKismetMathLibrary::VSizeXY(ibrilCharMovement->Velocity);
 		isFalling = ibrilCharMovement->IsFalling();
-		
+		characterState = ibrilCharacter->GetCharacterState();
 	}
 }
