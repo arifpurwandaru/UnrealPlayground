@@ -8,6 +8,7 @@
 #include "GroomComponent.h"
 #include "Itemz/MbahneItem.h"
 #include "Itemz/Weapons/MyBasicWeapon.h"
+#include "Animation/AnimMontage.h"
 
 AIbrilChar::AIbrilChar()
 {
@@ -55,6 +56,9 @@ void AIbrilChar::BeginPlay()
 
 void AIbrilChar::Move(const FInputActionValue& value)
 {
+	if (actionState == EActionState::EAS_Attacking) {
+		return;
+	}
 	const FVector2D movementVector = value.Get<FVector2D>();
 	
 	const FRotator Rotation = Controller->GetControlRotation();
@@ -89,6 +93,41 @@ void AIbrilChar::EKeyPressed()
 	}
 }
 
+void AIbrilChar::NormalAttackAction()
+{
+	if(actionState == EActionState::EAS_Unoccupied && characterState != ECharacterState::ECS_Unequipped) {
+		PlayAttackMontage();
+		actionState = EActionState::EAS_Attacking;
+	}
+}
+
+void AIbrilChar::PlayAttackMontage()
+{
+	UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
+	if (AnimInstance && attackMontage) {
+		AnimInstance->Montage_Play(attackMontage);
+		const int32 selection = FMath::RandRange(0, 1);
+		FName sectionName = FName();
+
+		switch (selection) {
+		case 0:
+			sectionName = FName("Attack1");
+			break;
+		case 1:
+			sectionName = FName("Attack2");
+			break;
+		default:
+			break;
+		}
+		AnimInstance->Montage_JumpToSection(sectionName, attackMontage);
+	}
+}
+
+void AIbrilChar::AttackEnd()
+{
+	actionState = EActionState::EAS_Unoccupied;
+}
+
 void AIbrilChar::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
@@ -105,6 +144,7 @@ void AIbrilChar::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent
 		enhancedInputComponent->BindAction(ibrilLook, ETriggerEvent::Triggered, this, &AIbrilChar::Look);
 		enhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Triggered, this, &AIbrilChar::Jump);
 		enhancedInputComponent->BindAction(equipAction, ETriggerEvent::Triggered, this, &AIbrilChar::EKeyPressed);
+		enhancedInputComponent->BindAction(normalAttack, ETriggerEvent::Triggered, this, &AIbrilChar::NormalAttackAction);
 	}
 }
 

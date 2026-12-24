@@ -7,3 +7,9 @@ enum class ECharacterState : uint8 {
 	EquippedOneHandedWeapon UMETA(DisplayName = "Equipped One-Handed Weapon"),
 	EquippedTwoHandedWeapon UMETA(DisplayName = "Equipped Two-Handed Weapon")
 };
+
+UENUM(BlueprintType)
+enum class EActionState : uint8 {
+	EAS_Unoccupied UMETA(DisplayName = "Unoccupied"),
+	EAS_Attacking UMETA(DisplayName = "Attacking")
+};

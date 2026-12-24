@@ -15,6 +15,7 @@ class UCameraComponent;
 
 class UGroomComponent;
 class AMbahneItem;
+class UAnimMontage;
 
 UCLASS()
 class UNREALPLAYGROUND_API AIbrilChar : public ACharacter
@@ -43,10 +44,25 @@ protected:
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputAction* equipAction;
 
+	UPROPERTY(EditAnywhere, Category = Input)
+	UInputAction* normalAttack;
+
+	/**
+	* Callback for Input
+	*/
 	void Move(const FInputActionValue& value);
 	void Look(const FInputActionValue& value);
 	void Jump();
 	void EKeyPressed();
+	void NormalAttackAction();
+
+	/**
+	* Play montage function
+	*/
+	void PlayAttackMontage();
+
+	UFUNCTION(BlueprintCallable)
+	void AttackEnd();
 
 private:
 	UPROPERTY(VisibleAnywhere)
@@ -63,6 +79,15 @@ private:
 	AMbahneItem* overlappingItem;
 
 	ECharacterState characterState = ECharacterState::ECS_Unequipped;
+
+	UPROPERTY(BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
+	EActionState actionState = EActionState::EAS_Unoccupied;
+
+	/**
+	* Animation Montages
+	*/
+	UPROPERTY(EditDefaultsOnly, Category = Montages)
+	UAnimMontage* attackMontage;
 
 public:
 	void SetOverlappingItem(AMbahneItem* item) { overlappingItem = item; }

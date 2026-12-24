@@ -7,6 +7,11 @@
 
 class USphereComponent;
 
+enum class EItemState : uint8 {
+	EIS_Hovering,
+	EIS_Equipped
+};
+
 UCLASS()
 class UNREALPLAYGROUND_API AMbahneItem : public AActor
 {
@@ -33,6 +38,8 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	UStaticMeshComponent* itemMesh;
+
+	EItemState itemState = EItemState::EIS_Hovering;
 
 	UFUNCTION()
 	virtual void PasMulaiOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);

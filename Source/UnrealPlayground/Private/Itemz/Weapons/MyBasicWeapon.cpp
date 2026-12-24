@@ -9,6 +9,7 @@ void AMyBasicWeapon::Equip(USceneComponent* InParent, FName InSocketName)
 {
 	FAttachmentTransformRules transformRules(EAttachmentRule::SnapToTarget, true);
 	itemMesh->AttachToComponent(InParent, transformRules, InSocketName);
+	itemState = EItemState::EIS_Equipped;
 }
 
 void AMyBasicWeapon::PasMulaiOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
